@@ -2,8 +2,10 @@
 // サイズの一覧は、各ページのラジオボタンの data- に入っている（sizes.cjs → build.cjs で作る）
 (() => {
   const $ = (id) => document.getElementById(id);
-  const canvas = $('cv'), ctx = canvas.getContext('2d');
-  let img = null, base = 'image', px = 0.5, py = 0.5;
+  const canvas = $('cv');
+  const MAX = 20; // インスタで1回に投稿できる枚数
+  // items は選んだ画像。位置と大きさは1枚ごとに覚える（合わせ方・サイズ・形式は全部で同じ）
+  let items = [], cur = null, img = null, turn = 0;
 
   /** 自由入力の1辺。空や範囲外でも動くように 16〜4000 に収める */
   const side = (id) => Fit.clamp(Math.round(Number($(id).value)) || 1000, 16, 4000);
@@ -14,7 +16,18 @@
     return { free, w: free ? side('cw') : +d.w, h: free ? side('ch') : +d.h, name: d.name, safe: d.safe ? d.safe.split(',').map(Number) : null, circle: 'circle' in d, note: d.note || '', mb: +d.mb || 0 };
   }
   const mode = () => document.querySelector('input[name=mode]:checked').value;
-  const spot = () => Fit.place(img.width, img.height, canvas.width, canvas.height, mode(), Number($('zoom').value), px, py);
+  const spot = (it = cur, im = img, p = canvas) => Fit.place(im.width, im.height, p.width, p.height, mode(), it.zoom, it.px, it.py);
+  const center = () => { for (const it of items) it.px = it.py = 0.5; };
+
+  /** 1枚を、仕上がりの大きさの canvas に描く */
+  function paint(cv, it, im) {
+    const c = cv.getContext('2d'), s = spot(it, im, cv);
+    c.fillStyle = mode() === 'contain' ? $('color').value : '#ffffff';
+    c.fillRect(0, 0, cv.width, cv.height);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(im, s.x, s.y, s.w, s.h);
+    return s;
+  }
 
   function draw() {
     const p = preset();
@@ -32,74 +45,136 @@
     $('colorBox').hidden = mode() !== 'contain';
     $('size').textContent = `${p.name} ${p.w}×${p.h}px`;
     if (!img) return;
-    const s = spot();
-    ctx.fillStyle = mode() === 'contain' ? $('color').value : '#ffffff';
-    ctx.fillRect(0, 0, p.w, p.h);
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, s.x, s.y, s.w, s.h);
-    $('blur').hidden = s.scale <= 1.15;
+    $('blur').hidden = paint(canvas, cur, img).scale <= 1.15;
   }
 
   function fail(text) { $('err').textContent = text; $('err').hidden = false; }
 
-  async function open(file) {
-    if (!file) return;
+  const decode = (file) => createImageBitmap(file).catch(() => null);
+
+  async function open(files) {
+    files = [...files];
+    if (!files.length) return;
+    const mine = ++turn;
     $('err').hidden = true;
-    let next;
-    try { next = await createImageBitmap(file); } catch { /* 下で案内する */ }
-    if (!next) {
-      fail('この画像は開けませんでした。JPG・PNG・WebPの画像で試してください（iPhoneのHEICは、スクリーンショットを撮ると使えます）。');
-      return;
+    const ok = [];
+    let first = null, bad = 0;
+    for (const file of files.slice(0, MAX)) {
+      const im = await decode(file);
+      if (mine !== turn) { im?.close(); return; } // 読み込み中に別の画像が選ばれた
+      if (!im) { bad++; continue; }
+      ok.push({ file, base: file.name.replace(/\.[^.]+$/, '') || 'image', px: 0.5, py: 0.5, zoom: 1 });
+      if (first) im.close(); else first = im; // 開いておくのは1枚だけ（スマホのメモリを守る）
     }
-    img?.close?.();
-    img = next;
-    base = file.name.replace(/\.[^.]+$/, '') || 'image';
-    px = py = 0.5; $('zoom').value = 1;
-    $('type').value = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-    $('from').textContent = `元の画像：${img.width}×${img.height}px`;
-    $('work').hidden = false; $('done').hidden = true; $('pickText').textContent = '別の画像を選ぶ';
-    draw();
+    if (bad) fail(`${files.length > 1 ? `${bad}枚の` : 'この'}画像は開けませんでした。JPG・PNG・WebPの画像で試してください（iPhoneのHEICは、スクリーンショットを撮ると使えます）。`);
+    else if (files.length > MAX) fail(`一度に選べるのは${MAX}枚までです。最初の${MAX}枚を開きました。`);
+    if (!first) return;
+    items = ok;
+    $('type').value = ok[0].file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+    show(ok[0], first);
+    const many = ok.length > 1;
+    $('many').hidden = !many;
+    $('list').replaceChildren(...(many ? ok.map((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = i + 1; b.title = it.file.name;
+      b.setAttribute('aria-label', `${i + 1}枚目を見る`);
+      b.addEventListener('click', () => pick(it));
+      return b;
+    }) : []));
+    mark();
+    $('save').textContent = many ? 'この1枚だけ保存' : 'このサイズで保存';
+    $('save').classList.toggle('primary', !many);
+    $('saveAll').hidden = !many;
+    $('saveAll').textContent = `${ok.length}枚まとめて保存${canShare ? '' : '（ZIP）'}`;
+    $('work').hidden = false; $('pickText').textContent = '別の画像を選ぶ';
     $('work').scrollIntoView({ block: 'nearest' });
   }
 
-  async function make() {
+  function show(it, im) {
+    img?.close();
+    cur = it; img = im;
+    $('zoom').value = it.zoom;
+    $('from').textContent = `元の画像：${im.width}×${im.height}px`;
+    $('done').hidden = true;
+    draw();
+  }
+  const mark = () => [...$('list').children].forEach((b, i) => b.setAttribute('aria-pressed', items[i] === cur));
+  async function pick(it) {
+    const mine = ++turn, im = await decode(it.file);
+    if (mine !== turn) { im?.close(); return; }
+    if (im) { show(it, im); mark(); }
+  }
+
+  /** canvas を選んだ形式のファイルにする。JPGで容量の上限を超えるときは、収まるまで少しずつ画質を下げる */
+  async function encode(cv, base, p) {
     const type = $('type').value;
-    const p = preset();
-    // JPGで容量の上限を超えるときは、収まるまで少しずつ画質を下げる
     let blob;
     for (let q = 0.92; q > 0.3; q -= 0.1) {
-      blob = await new Promise((r) => canvas.toBlob(r, type, q));
+      blob = await new Promise((r) => cv.toBlob(r, type, q));
       if (!blob || type === 'image/png' || !p.mb || blob.size <= p.mb * 1024 * 1024) break;
     }
     if (!blob) { fail('画像を作れませんでした。ページを開き直して試してください。'); return null; }
-    const name = `${base}-${p.w}x${p.h}.${type === 'image/png' ? 'png' : 'jpg'}`;
-    const mb = blob.size / 1024 / 1024;
-    const size = mb >= 1 ? `${mb.toFixed(1)}MB` : `${Math.max(1, Math.round(blob.size / 1024))}KB`;
+    return new File([blob], `${base}-${p.w}x${p.h}.${type === 'image/png' ? 'png' : 'jpg'}`, { type });
+  }
+
+  async function make() {
+    const p = preset();
+    const f = await encode(canvas, cur.base, p);
+    if (!f) return null;
+    const mb = f.size / 1024 / 1024;
+    const size = mb >= 1 ? `${mb.toFixed(1)}MB` : `${Math.max(1, Math.round(f.size / 1024))}KB`;
     $('result').textContent = p.mb && mb > p.mb
       ? `${size}になりました。上限（${p.mb}MB）を超えるので、形式をJPGにしてください。`
       : `できました：${p.w}×${p.h}px・${size}`;
     $('done').hidden = false;
-    return new File([blob], name, { type });
+    return f;
   }
 
-  $('file').addEventListener('change', (e) => { open(e.target.files[0]); e.target.value = ''; });
+  async function makeAll() {
+    const p = preset(), out = [];
+    const cv = Object.assign(document.createElement('canvas'), { width: p.w, height: p.h });
+    for (const [i, it] of items.entries()) {
+      const im = await decode(it.file);
+      if (!im) { fail(`${i + 1}枚目を開けませんでした。もう一度選び直してください。`); return null; }
+      paint(cv, it, im);
+      im.close();
+      const f = await encode(cv, `${String(i + 1).padStart(2, '0')}-${it.base}`, p);
+      if (!f) return null;
+      out.push(f);
+    }
+    const over = p.mb ? out.filter((f) => f.size > p.mb * 1024 * 1024).length : 0;
+    $('result').textContent = `できました：${out.length}枚を${p.w}×${p.h}pxにそろえました。${over ? `${over}枚が上限（${p.mb}MB）を超えています。形式をJPGにしてください。` : ''}`;
+    $('done').hidden = false;
+    return out;
+  }
+
+  function download(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  // スマホは「共有」から写真アプリに保存できる
+  const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] });
+
+  $('file').addEventListener('change', (e) => { open(e.target.files); e.target.value = ''; });
   const drop = $('drop');
   for (const t of ['dragover', 'dragenter']) document.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); });
   document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) drop.classList.remove('over'); });
-  document.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); open(e.dataTransfer.files[0]); });
-  document.addEventListener('paste', (e) => open([...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'))));
+  document.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); open(e.dataTransfer.files); });
+  document.addEventListener('paste', (e) => open([...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'))));
 
-  document.querySelectorAll('input[name=kind]').forEach((r) => r.addEventListener('change', () => { px = py = 0.5; $('done').hidden = true; draw(); }));
-  document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { px = py = 0.5; $('done').hidden = true; draw(); }));
+  document.querySelectorAll('input[name=kind]').forEach((r) => r.addEventListener('change', () => { center(); $('done').hidden = true; draw(); }));
+  document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { center(); $('done').hidden = true; draw(); }));
+  $('zoom').addEventListener('input', () => { if (cur) cur.zoom = Number($('zoom').value); });
   for (const id of ['zoom', 'color', 'type']) $(id).addEventListener('input', () => { $('done').hidden = true; draw(); });
 
-  for (const id of ['cw', 'ch']) $(id)?.addEventListener('input', () => { px = py = 0.5; $('done').hidden = true; draw(); });
+  for (const id of ['cw', 'ch']) $(id)?.addEventListener('input', () => { center(); $('done').hidden = true; draw(); });
 
   function shift(dx, dy) {
     if (!img) return;
     const s = spot();
-    px = Fit.move(px, canvas.width - s.w, dx);
-    py = Fit.move(py, canvas.height - s.h, dy);
+    cur.px = Fit.move(cur.px, canvas.width - s.w, dx);
+    cur.py = Fit.move(cur.py, canvas.height - s.h, dy);
     $('done').hidden = true;
     draw();
   }
@@ -119,14 +194,23 @@
 
   $('save').addEventListener('click', async () => {
     const f = await make();
-    if (!f) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(f); a.download = f.name; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    if (f) download(f, f.name);
   });
-  // スマホは「共有」から写真アプリに保存できる
-  const touch = matchMedia('(pointer: coarse)').matches;
-  if (touch && navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] })) {
+  $('saveAll').addEventListener('click', async () => {
+    const b = $('saveAll'), text = b.textContent;
+    b.disabled = true; b.textContent = '作っています…';
+    try {
+      const files = await makeAll();
+      if (!files) return;
+      if (canShare && navigator.canShare({ files })) {
+        // 時間がかかると共有画面を開けないことがある。そのときはZIPにする
+        try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const data = await Promise.all(files.map(async (f) => ({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) })));
+      download(new Blob(Zip.pack(data), { type: 'application/zip' }), `pitta-size-${files.length}.zip`);
+    } finally { b.disabled = false; b.textContent = text; }
+  });
+  if (canShare) {
     $('share').hidden = false;
     $('share').addEventListener('click', async () => {
       const f = await make();

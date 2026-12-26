@@ -51,3 +51,7 @@ td small, th small { display: block; font-size: 13px; color: var(--muted); font-
 .custom span { padding-bottom: 10px; }
 h2 a { color: inherit; }
 .all td b { font-size: 16px; }
+.drop .hint { margin: 0; }
+.list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.list .btn { min-width: 44px; padding: 0 10px; }
+.list .btn[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }

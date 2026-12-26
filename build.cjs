@@ -54,6 +54,7 @@ function page(p) {
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../size.css">
 <script src="../fit.js" defer></script>
+<script src="../zip.js" defer></script>
 <script src="../size.js" defer></script>
 </head>
 <body>
@@ -71,7 +72,7 @@ ${tabs}
     <legend>どこに使う画像？</legend>
 ${radios}
   </fieldset>${custom}
-  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><span class="hint">何枚か選ぶと、全部を同じサイズにそろえます（20枚まで）</span><input type="file" id="file" accept="image/*" multiple></label>
   <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
   <p class="err" id="err" role="alert" hidden></p>
 
@@ -81,6 +82,7 @@ ${radios}
       <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
       <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
     </fieldset>
+    <div id="many" hidden><p class="hint">番号を押すと、1枚ずつ位置を直せます。</p><div class="list" id="list"></div></div>
     <div class="stage" id="stage">
       <canvas id="cv" width="${p.sizes[0].w}" height="${p.sizes[0].h}" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
       <div class="safe" id="guide" hidden></div>
@@ -94,6 +96,7 @@ ${radios}
       <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
     </div>
     <div class="save">
+      <button class="btn primary" id="saveAll" type="button" hidden>まとめて保存</button>
       <button class="btn primary" id="save" type="button">このサイズで保存</button>
       <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
     </div>

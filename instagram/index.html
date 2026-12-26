@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../size.css">
 <script src="../fit.js" defer></script>
+<script src="../zip.js" defer></script>
 <script src="../size.js" defer></script>
 </head>
 <body>
@@ -47,7 +48,7 @@
     <label><input type="radio" name="kind" value="5" data-w="1080" data-h="1920" data-name="ハイライトのカバー" data-safe="8.33,26.56,83.33,46.88" data-circle data-note="点線の丸の中だけが、プロフィールに表示される目安です。絵や文字は丸の中に入れてください。"><span>ハイライト<small>1080×1920</small></span></label>
     <label><input type="radio" name="kind" value="6" data-w="320" data-h="320" data-name="アイコン" data-circle data-note="丸く表示されます。点線の丸からはみ出た角は見えません。"><span>アイコン<small>320×320</small></span></label>
   </fieldset>
-  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><span class="hint">何枚か選ぶと、全部を同じサイズにそろえます（20枚まで）</span><input type="file" id="file" accept="image/*" multiple></label>
   <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
   <p class="err" id="err" role="alert" hidden></p>
 
@@ -57,6 +58,7 @@
       <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
       <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
     </fieldset>
+    <div id="many" hidden><p class="hint">番号を押すと、1枚ずつ位置を直せます。</p><div class="list" id="list"></div></div>
     <div class="stage" id="stage">
       <canvas id="cv" width="1080" height="1350" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
       <div class="safe" id="guide" hidden></div>
@@ -70,6 +72,7 @@
       <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
     </div>
     <div class="save">
+      <button class="btn primary" id="saveAll" type="button" hidden>まとめて保存</button>
       <button class="btn primary" id="save" type="button">このサイズで保存</button>
       <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
     </div>
@@ -101,7 +104,7 @@
   <h3>インスタの投稿は、どのサイズがいい？</h3>
   <p>迷ったら縦長の1080×1350px（4:5）がおすすめです。スマホの画面を大きく使えて、ほとんどの投稿ツールでも使えます。</p>
   <h3>サイズ（比率）がバラバラの写真を、まとめて投稿すると？</h3>
-  <p>基本は、最初に選んだ形にほかの写真も切り抜かれます。「混合」を選べる場合もありますが、先に全部を同じサイズにそろえておくと、思わぬところが切れません。</p>
+  <p>基本は、最初に選んだ形にほかの写真も切り抜かれます。「混合」を選べる場合もありますが、先に全部を同じサイズにそろえておくと、思わぬところが切れません。上の「画像を選ぶ」で何枚か一緒に選ぶと、まとめて同じサイズにできます（20枚まで）。</p>
   <h3>サイズが合わない・端が切れるときは？</h3>
   <p>写真の形（比率）が、投稿できる範囲（横長1.91:1〜縦長3:4）から外れています。上の道具で4:5に切り抜くか、「全体を入れる」で余白をつけてください。</p>
   <h3>横長の写真に、上下の余白をつけたい</h3>
