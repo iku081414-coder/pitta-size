@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>TikTokの画像サイズ・比率【2027年版】動画・写真投稿・アイコンの一覧と無料の切り抜き｜ぴったサイズ</title>
+<meta name="description" content="TikTokの画像サイズと比率の早見表。動画の表紙と写真投稿は縦長9:16（1080×1920px）、アイコンは正方形が目安。画像を選ぶだけで切り抜きも余白つきもできます。無料・登録不要、画像は送信しません。">
+<meta name="theme-color" content="#0b6b60">
+<link rel="canonical" href="https://iku081414-coder.github.io/pitta-size/tiktok/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TikTokの画像サイズ・比率【2027年版】動画・写真投稿・アイコンの一覧と無料の切り抜き">
+<meta property="og:description" content="TikTokの画像サイズと比率の早見表。動画の表紙と写真投稿は縦長9:16（1080×1920px）、アイコンは正方形が目安。画像を選ぶだけで切り抜きも余白つきもできます。無料・登録不要、画像は送信しません。">
+<meta property="og:url" content="https://iku081414-coder.github.io/pitta-size/tiktok/">
+<meta property="og:image" content="https://iku081414-coder.github.io/pitta-size/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../size.css">
+<script src="../fit.js" defer></script>
+<script src="../size.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>TikTokの画像サイズ <span class="sub">早見表と、ぴったりに切り抜く道具</span></h1>
+<p class="lead">動画の表紙と写真投稿は、縦長の<strong>1080×1920px（9:16）</strong>が目安です。</p>
+<ul class="sns" aria-label="ほかのサービスのサイズ">
+  <li><a href="../instagram/">インスタ</a></li>
+  <li><a href="../youtube/">YouTube</a></li>
+  <li><a href="../x/">X</a></li>
+  <li><a href="../line/">LINE</a></li>
+  <li><a href="../note/">note</a></li>
+  <li><a href="./" aria-current="page">TikTok</a></li>
+  <li><a href="../henkou/">サイズ変更</a></li>
+</ul>
+
+<section class="panel" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">画像をぴったりのサイズにする</h2>
+  <fieldset class="pick">
+    <legend>どこに使う画像？</legend>
+    <label><input type="radio" name="kind" value="0" data-w="1080" data-h="1920" data-name="動画の表紙・写真投稿" data-safe="6,14,78,60" data-note="点線の中が、説明文やボタンに隠れにくい目安です。右側と下は隠れやすいので、文字はこの中に入れてください。" checked><span>表紙・写真投稿<small>1080×1920</small></span></label>
+    <label><input type="radio" name="kind" value="1" data-w="1080" data-h="1080" data-name="写真投稿・正方形"><span>写真 正方形<small>1080×1080</small></span></label>
+    <label><input type="radio" name="kind" value="2" data-w="400" data-h="400" data-name="アイコン" data-circle data-note="丸く表示されます。点線の丸からはみ出た角は見えません。"><span>アイコン<small>400×400</small></span></label>
+  </fieldset>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="work" id="work" hidden>
+    <fieldset class="pick two">
+      <legend>合わせ方</legend>
+      <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
+      <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
+    </fieldset>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="1080" height="1920" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
+      <div class="safe" id="guide" hidden></div>
+    </div>
+    <p class="hint"><span id="size"></span>／<span id="from"></span>／ドラッグで位置を動かせます</p>
+    <p class="hint" id="guideNote" hidden></p>
+    <p class="hint" id="blur" hidden>元の画像が小さいので、少しぼやけるかもしれません。</p>
+    <div class="row">
+      <label>大きさ <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label id="colorBox" hidden>余白の色 <input type="color" id="color" value="#ffffff"></label>
+      <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    </div>
+    <div class="save">
+      <button class="btn primary" id="save" type="button">このサイズで保存</button>
+      <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <p id="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="hyoTitle">
+  <h2 id="hyoTitle">TikTokの画像サイズ早見表</h2>
+  <table>
+    <thead><tr><th scope="col">使う場所</th><th scope="col">サイズ（px）</th><th scope="col">ポイント</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">動画の表紙・写真投稿<small>迷ったらこれ</small></th><td><b>1080×1920</b><small>9:16</small></td><td>画面いっぱいに出る形。右と下はボタンや説明文が重なります</td></tr>
+      <tr><th scope="row">写真投稿・正方形</th><td><b>1080×1080</b><small>1:1</small></td><td>上下が黒くあくことがあります</td></tr>
+      <tr><th scope="row">アイコン<small>プロフィール</small></th><td><b>400×400</b><small>正方形</small></td><td>丸く表示されます。200×200px以上が目安</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">TikTokの公式ページではサイズの数字を見つけられなかったので、広く使われている目安をのせています（2026年12月時点）。<a href="https://support.tiktok.com/ja/getting-started/setting-up-your-profile">TikTokサポート</a>もあわせて見てください。変わることがあるので、最新はリンク先で確かめてください。</p>
+</section>
+
+<section class="panel guide" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">よくある質問</h2>
+  <h3>横長の画像を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、上下に余白をつけて縦長にできます。余白の色も選べます。</p>
+  <h3>サイズが合わない・大きくなってしまうときは？</h3>
+  <p>画像の形が9:16と違うと、拡大されたり余白がついたりします。先に1080×1920pxに合わせておくと、見え方を自分で決められます。</p>
+  <h3>縦と横の形が違う写真を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、余白をつけて全体を入れられます。余白の色も選べます。</p>
+  <h3>JPGとPNG、どちらがいい？</h3>
+  <p>写真はJPG、文字やイラストが中心ならPNGがきれいです。迷ったら、最初に選ばれているほうで大丈夫です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">このページはTikTokとは関係のない個人が作っています。<br><a href="../">全部のサイズ一覧</a>　<a href="../privacy.html">プライバシーと免責</a></div></footer>
+</body>
+</html>

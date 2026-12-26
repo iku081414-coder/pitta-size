@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>インスタの画像サイズ・比率【2027年版】投稿・ストーリー・リール・アイコンに無料で切り抜き｜ぴったサイズ</title>
+<meta name="description" content="インスタの画像サイズと比率の早見表。投稿の縦長は1080×1350px（4:5）、ストーリーとリールは1080×1920px（9:16）。ハイライトのカバーやアイコンも。画像を選ぶだけで、切り抜きも余白つきもできます。無料・登録不要、画像は送信しません。">
+<meta name="theme-color" content="#0b6b60">
+<link rel="canonical" href="https://iku081414-coder.github.io/pitta-size/instagram/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="インスタの画像サイズ・比率【2027年版】投稿・ストーリー・リール・アイコンに無料で切り抜き">
+<meta property="og:description" content="インスタの画像サイズと比率の早見表。投稿の縦長は1080×1350px（4:5）、ストーリーとリールは1080×1920px（9:16）。ハイライトのカバーやアイコンも。画像を選ぶだけで、切り抜きも余白つきもできます。無料・登録不要、画像は送信しません。">
+<meta property="og:url" content="https://iku081414-coder.github.io/pitta-size/instagram/">
+<meta property="og:image" content="https://iku081414-coder.github.io/pitta-size/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../size.css">
+<script src="../fit.js" defer></script>
+<script src="../size.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>インスタの画像サイズ <span class="sub">早見表と、ぴったりに切り抜く道具</span></h1>
+<p class="lead">投稿は縦長の<strong>1080×1350px（4:5）</strong>、ストーリーとリールは<strong>1080×1920px</strong>。画像を選ぶと、このサイズに切り抜けます。</p>
+<ul class="sns" aria-label="ほかのサービスのサイズ">
+  <li><a href="./" aria-current="page">インスタ</a></li>
+  <li><a href="../youtube/">YouTube</a></li>
+  <li><a href="../x/">X</a></li>
+  <li><a href="../line/">LINE</a></li>
+  <li><a href="../note/">note</a></li>
+  <li><a href="../tiktok/">TikTok</a></li>
+  <li><a href="../henkou/">サイズ変更</a></li>
+</ul>
+
+<section class="panel" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">画像をぴったりのサイズにする</h2>
+  <fieldset class="pick">
+    <legend>どこに使う画像？</legend>
+    <label><input type="radio" name="kind" value="0" data-w="1080" data-h="1350" data-name="投稿・縦長" checked><span>投稿 4:5<small>1080×1350</small></span></label>
+    <label><input type="radio" name="kind" value="1" data-w="1080" data-h="1440" data-name="投稿・もっと縦長"><span>投稿 3:4<small>1080×1440</small></span></label>
+    <label><input type="radio" name="kind" value="2" data-w="1080" data-h="1080" data-name="投稿・正方形"><span>正方形<small>1080×1080</small></span></label>
+    <label><input type="radio" name="kind" value="3" data-w="1080" data-h="566" data-name="投稿・横長"><span>横長<small>1080×566</small></span></label>
+    <label><input type="radio" name="kind" value="4" data-w="1080" data-h="1920" data-name="ストーリー・リール" data-safe="6,14,88,51" data-note="点線の中が、名前やボタンに隠れにくい目安です。文字はこの中に入れてください。"><span>ストーリー・リール<small>1080×1920</small></span></label>
+    <label><input type="radio" name="kind" value="5" data-w="1080" data-h="1920" data-name="ハイライトのカバー" data-safe="8.33,26.56,83.33,46.88" data-circle data-note="点線の丸の中だけが、プロフィールに表示される目安です。絵や文字は丸の中に入れてください。"><span>ハイライト<small>1080×1920</small></span></label>
+    <label><input type="radio" name="kind" value="6" data-w="320" data-h="320" data-name="アイコン" data-circle data-note="丸く表示されます。点線の丸からはみ出た角は見えません。"><span>アイコン<small>320×320</small></span></label>
+  </fieldset>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="work" id="work" hidden>
+    <fieldset class="pick two">
+      <legend>合わせ方</legend>
+      <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
+      <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
+    </fieldset>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="1080" height="1350" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
+      <div class="safe" id="guide" hidden></div>
+    </div>
+    <p class="hint"><span id="size"></span>／<span id="from"></span>／ドラッグで位置を動かせます</p>
+    <p class="hint" id="guideNote" hidden></p>
+    <p class="hint" id="blur" hidden>元の画像が小さいので、少しぼやけるかもしれません。</p>
+    <div class="row">
+      <label>大きさ <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label id="colorBox" hidden>余白の色 <input type="color" id="color" value="#ffffff"></label>
+      <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    </div>
+    <div class="save">
+      <button class="btn primary" id="save" type="button">このサイズで保存</button>
+      <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <p id="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="hyoTitle">
+  <h2 id="hyoTitle">インスタの画像サイズ早見表</h2>
+  <table>
+    <thead><tr><th scope="col">使う場所</th><th scope="col">サイズ（px）</th><th scope="col">ポイント</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">投稿・縦長<small>迷ったらこれ</small></th><td><b>1080×1350</b><small>4:5</small></td><td>画面を大きく使える、定番の縦長</td></tr>
+      <tr><th scope="row">投稿・もっと縦長<small>スマホ写真の形</small></th><td><b>1080×1440</b><small>3:4</small></td><td>外部の予約投稿ツールでは使えないことがあります</td></tr>
+      <tr><th scope="row">投稿・正方形</th><td><b>1080×1080</b><small>1:1</small></td><td>プロフィールの一覧では左右が少し切れます</td></tr>
+      <tr><th scope="row">投稿・横長</th><td><b>1080×566</b><small>1.91:1</small></td><td>風景や集合写真に。画面では小さめに出ます</td></tr>
+      <tr><th scope="row">ストーリー・リール<small>リールの表紙も同じ</small></th><td><b>1080×1920</b><small>9:16</small></td><td>上と下は、名前やボタンに隠れます</td></tr>
+      <tr><th scope="row">ハイライトのカバー<small>プロフィールの丸い画像</small></th><td><b>1080×1920</b><small>9:16</small></td><td>ストーリーと同じ大きさで作り、真ん中の丸に絵を置く</td></tr>
+      <tr><th scope="row">アイコン<small>プロフィール</small></th><td><b>320×320</b><small>正方形</small></td><td>丸く表示されるので、顔やロゴは中央に</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">投稿は「幅1080px・高さ566〜1440px」という<a href="https://help.instagram.com/1631821640426723">Instagramヘルプ</a>の範囲に合わせています。ストーリーの点線・ハイライト・アイコンは、広く使われている目安です（2026年12月時点）。変わることがあるので、最新はリンク先で確かめてください。</p>
+</section>
+
+<section class="panel guide" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">よくある質問</h2>
+  <h3>インスタの投稿は、どのサイズがいい？</h3>
+  <p>迷ったら縦長の1080×1350px（4:5）がおすすめです。スマホの画面を大きく使えて、ほとんどの投稿ツールでも使えます。</p>
+  <h3>サイズ（比率）がバラバラの写真を、まとめて投稿すると？</h3>
+  <p>基本は、最初に選んだ形にほかの写真も切り抜かれます。「混合」を選べる場合もありますが、先に全部を同じサイズにそろえておくと、思わぬところが切れません。</p>
+  <h3>サイズが合わない・端が切れるときは？</h3>
+  <p>写真の形（比率）が、投稿できる範囲（横長1.91:1〜縦長3:4）から外れています。上の道具で4:5に切り抜くか、「全体を入れる」で余白をつけてください。</p>
+  <h3>横長の写真に、上下の余白をつけたい</h3>
+  <p>「投稿 4:5」か「正方形」を選んで、「全体を入れる」を押すと、上下に余白がつきます。余白の色も選べます。</p>
+  <h3>プロフィールの一覧で端が切れるのはなぜ？</h3>
+  <p>一覧では、投稿が縦長（3:4）に切り抜かれて並ぶからです。正方形の画像は左右が少し切れるので、文字は中央に寄せてください。</p>
+  <h3>大きい写真のまま投稿してもいい？</h3>
+  <p>投稿はできますが、幅1080pxに縮められます。先に合わせておくと、どこが写るかを自分で決められます。</p>
+  <h3>縦と横の形が違う写真を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、余白をつけて全体を入れられます。余白の色も選べます。</p>
+  <h3>JPGとPNG、どちらがいい？</h3>
+  <p>写真はJPG、文字やイラストが中心ならPNGがきれいです。迷ったら、最初に選ばれているほうで大丈夫です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">このページはMeta（Instagram）とは関係のない個人が作っています。<br><a href="../">全部のサイズ一覧</a>　<a href="../privacy.html">プライバシーと免責</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>画像サイズ変更（無料・アプリ不要）正方形・16:9・4:3・好きなサイズに切り抜き、余白も｜ぴったサイズ</title>
+<meta name="description" content="画像のサイズを、正方形・16:9・4:3・OGP用・好きな大きさに変えられます。切り抜きも、切らずに余白をつけるのもOK。iPhone・Android・パソコンのブラウザで使えて、アプリも登録も不要。画像は送信しません。">
+<meta name="theme-color" content="#0b6b60">
+<link rel="canonical" href="https://iku081414-coder.github.io/pitta-size/henkou/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="画像サイズ変更（無料・アプリ不要）正方形・16:9・4:3・好きなサイズに切り抜き、余白も">
+<meta property="og:description" content="画像のサイズを、正方形・16:9・4:3・OGP用・好きな大きさに変えられます。切り抜きも、切らずに余白をつけるのもOK。iPhone・Android・パソコンのブラウザで使えて、アプリも登録も不要。画像は送信しません。">
+<meta property="og:url" content="https://iku081414-coder.github.io/pitta-size/henkou/">
+<meta property="og:image" content="https://iku081414-coder.github.io/pitta-size/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../size.css">
+<script src="../fit.js" defer></script>
+<script src="../size.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>画像サイズ変更 <span class="sub">正方形・16:9・好きなサイズに</span></h1>
+<p class="lead">正方形・16:9・4:3や、<strong>好きな大きさ</strong>に変えられます。切り抜きも、余白をつけるのもOKです。</p>
+<ul class="sns" aria-label="ほかのサービスのサイズ">
+  <li><a href="../instagram/">インスタ</a></li>
+  <li><a href="../youtube/">YouTube</a></li>
+  <li><a href="../x/">X</a></li>
+  <li><a href="../line/">LINE</a></li>
+  <li><a href="../note/">note</a></li>
+  <li><a href="../tiktok/">TikTok</a></li>
+  <li><a href="./" aria-current="page">サイズ変更</a></li>
+</ul>
+
+<section class="panel" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">画像をぴったりのサイズにする</h2>
+  <fieldset class="pick">
+    <legend>どこに使う画像？</legend>
+    <label><input type="radio" name="kind" value="0" data-w="1080" data-h="1080" data-name="正方形" checked><span>正方形<small>1080×1080</small></span></label>
+    <label><input type="radio" name="kind" value="1" data-w="1920" data-h="1080" data-name="横長"><span>16:9<small>1920×1080</small></span></label>
+    <label><input type="radio" name="kind" value="2" data-w="1080" data-h="1920" data-name="縦長"><span>9:16<small>1080×1920</small></span></label>
+    <label><input type="radio" name="kind" value="3" data-w="1600" data-h="1200" data-name="写真（4:3）"><span>4:3<small>1600×1200</small></span></label>
+    <label><input type="radio" name="kind" value="4" data-w="1500" data-h="1000" data-name="写真（3:2）"><span>3:2<small>1500×1000</small></span></label>
+    <label><input type="radio" name="kind" value="5" data-w="1200" data-h="630" data-name="OGP"><span>OGP<small>1200×630</small></span></label>
+    <label><input type="radio" name="kind" value="6" data-custom data-name="自由"><span>自由に入力<small>好きな大きさ</small></span></label>
+  </fieldset>
+  <div class="custom" id="custom" hidden><label>横（px）<input type="number" id="cw" inputmode="numeric" min="16" max="4000" value="800"></label><span>×</span><label>縦（px）<input type="number" id="ch" inputmode="numeric" min="16" max="4000" value="600"></label></div>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="work" id="work" hidden>
+    <fieldset class="pick two">
+      <legend>合わせ方</legend>
+      <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
+      <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
+    </fieldset>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="1080" height="1080" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
+      <div class="safe" id="guide" hidden></div>
+    </div>
+    <p class="hint"><span id="size"></span>／<span id="from"></span>／ドラッグで位置を動かせます</p>
+    <p class="hint" id="guideNote" hidden></p>
+    <p class="hint" id="blur" hidden>元の画像が小さいので、少しぼやけるかもしれません。</p>
+    <div class="row">
+      <label>大きさ <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label id="colorBox" hidden>余白の色 <input type="color" id="color" value="#ffffff"></label>
+      <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    </div>
+    <div class="save">
+      <button class="btn primary" id="save" type="button">このサイズで保存</button>
+      <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <p id="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="hyoTitle">
+  <h2 id="hyoTitle">よく使う画像サイズと比率</h2>
+  <table>
+    <thead><tr><th scope="col">使う場所</th><th scope="col">サイズ（px）</th><th scope="col">ポイント</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">正方形</th><td><b>1080×1080</b><small>1:1</small></td><td>アイコンや商品写真に</td></tr>
+      <tr><th scope="row">横長<small>テレビ・動画の形</small></th><td><b>1920×1080</b><small>16:9</small></td><td>スライドや動画、パソコンの壁紙に</td></tr>
+      <tr><th scope="row">縦長<small>スマホの画面いっぱい</small></th><td><b>1080×1920</b><small>9:16</small></td><td>ストーリーや縦動画に</td></tr>
+      <tr><th scope="row">写真（4:3）<small>スマホのカメラの形</small></th><td><b>1600×1200</b><small>4:3</small></td><td>資料やブログの写真に</td></tr>
+      <tr><th scope="row">写真（3:2）<small>一眼カメラの形</small></th><td><b>1500×1000</b><small>3:2</small></td><td>はがきやL判に近い形</td></tr>
+      <tr><th scope="row">OGP<small>リンクを貼ると出る画像</small></th><td><b>1200×630</b><small>約1.91:1</small></td><td>ブログやサイトの紹介画像に</td></tr>
+      <tr><th scope="row">自由<small>数字を入れて決める</small></th><td><b>好きな大きさ</b><small>16〜4000px</small></td><td>応募サイトなどで大きさが決まっているときに</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">OGPは広く使われている目安です（2026年12月時点）。使う場所にサイズの決まりがあるときは、そちらに合わせてください。</p>
+</section>
+
+<section class="panel guide" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">よくある質問</h2>
+  <h3>画質を落とさずにサイズを変えられる？</h3>
+  <p>小さくするときは、ほとんど気になりません。元より大きくすると、引きのばすのでぼやけます。形式はPNGを選ぶと、保存による劣化がありません。</p>
+  <h3>iPhoneやAndroidでも使える？</h3>
+  <p>使えます。アプリを入れずに、このページで写真を選ぶだけです。保存した画像は、ダウンロードか「共有する」から写真アプリに入れられます。</p>
+  <h3>写真を正方形にするには？</h3>
+  <p>「正方形」を選びます。切りたくないときは「全体を入れる」を選ぶと、足りないところに余白がつきます。</p>
+  <h3>縦と横の形が違う写真を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、余白をつけて全体を入れられます。余白の色も選べます。</p>
+  <h3>JPGとPNG、どちらがいい？</h3>
+  <p>写真はJPG、文字やイラストが中心ならPNGがきれいです。迷ったら、最初に選ばれているほうで大丈夫です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">このページは各サービスの会社とは関係のない個人が作っています。<br><a href="../">全部のサイズ一覧</a>　<a href="../privacy.html">プライバシーと免責</a></div></footer>
+</body>
+</html>

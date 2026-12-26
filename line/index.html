@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>LINEの画像サイズ【2027年版】リッチメニュー・アイコンの一覧と無料の切り抜き｜ぴったサイズ</title>
+<meta name="description" content="LINE公式アカウントの画像サイズの早見表。リッチメニューは大2500×1686px・小2500×843px（1MBまで）、リッチメッセージは1040×1040px。画像を選ぶだけで、容量も収まるように切り抜けます。無料・登録不要、画像は送信しません。">
+<meta name="theme-color" content="#0b6b60">
+<link rel="canonical" href="https://iku081414-coder.github.io/pitta-size/line/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINEの画像サイズ【2027年版】リッチメニュー・アイコンの一覧と無料の切り抜き">
+<meta property="og:description" content="LINE公式アカウントの画像サイズの早見表。リッチメニューは大2500×1686px・小2500×843px（1MBまで）、リッチメッセージは1040×1040px。画像を選ぶだけで、容量も収まるように切り抜けます。無料・登録不要、画像は送信しません。">
+<meta property="og:url" content="https://iku081414-coder.github.io/pitta-size/line/">
+<meta property="og:image" content="https://iku081414-coder.github.io/pitta-size/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../size.css">
+<script src="../fit.js" defer></script>
+<script src="../size.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>LINEの画像サイズ <span class="sub">早見表と、ぴったりに切り抜く道具</span></h1>
+<p class="lead">リッチメニューは大が<strong>2500×1686px</strong>、小が<strong>2500×843px</strong>。どちらも1MBまでです。</p>
+<ul class="sns" aria-label="ほかのサービスのサイズ">
+  <li><a href="../instagram/">インスタ</a></li>
+  <li><a href="../youtube/">YouTube</a></li>
+  <li><a href="../x/">X</a></li>
+  <li><a href="./" aria-current="page">LINE</a></li>
+  <li><a href="../note/">note</a></li>
+  <li><a href="../tiktok/">TikTok</a></li>
+  <li><a href="../henkou/">サイズ変更</a></li>
+</ul>
+
+<section class="panel" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">画像をぴったりのサイズにする</h2>
+  <fieldset class="pick">
+    <legend>どこに使う画像？</legend>
+    <label><input type="radio" name="kind" value="0" data-w="2500" data-h="1686" data-name="リッチメニュー（大）" data-mb="1" checked><span>リッチメニュー大<small>2500×1686</small></span></label>
+    <label><input type="radio" name="kind" value="1" data-w="2500" data-h="843" data-name="リッチメニュー（小）" data-mb="1"><span>リッチメニュー小<small>2500×843</small></span></label>
+    <label><input type="radio" name="kind" value="2" data-w="1040" data-h="1040" data-name="リッチメッセージ" data-mb="10"><span>リッチメッセージ<small>1040×1040</small></span></label>
+    <label><input type="radio" name="kind" value="3" data-w="640" data-h="640" data-name="アイコン" data-circle data-note="丸く表示されます。点線の丸からはみ出た角は見えません。"><span>アイコン<small>640×640</small></span></label>
+  </fieldset>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="work" id="work" hidden>
+    <fieldset class="pick two">
+      <legend>合わせ方</legend>
+      <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
+      <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
+    </fieldset>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="2500" height="1686" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
+      <div class="safe" id="guide" hidden></div>
+    </div>
+    <p class="hint"><span id="size"></span>／<span id="from"></span>／ドラッグで位置を動かせます</p>
+    <p class="hint" id="guideNote" hidden></p>
+    <p class="hint" id="blur" hidden>元の画像が小さいので、少しぼやけるかもしれません。</p>
+    <div class="row">
+      <label>大きさ <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label id="colorBox" hidden>余白の色 <input type="color" id="color" value="#ffffff"></label>
+      <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    </div>
+    <div class="save">
+      <button class="btn primary" id="save" type="button">このサイズで保存</button>
+      <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <p id="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="hyoTitle">
+  <h2 id="hyoTitle">LINEの画像サイズ早見表</h2>
+  <table>
+    <thead><tr><th scope="col">使う場所</th><th scope="col">サイズ（px）</th><th scope="col">ポイント</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">リッチメニュー（大）<small>LINE公式アカウント</small></th><td><b>2500×1686</b><small>6分割・4分割など</small></td><td>1MBまで。JPGで保存すると、1MBに収まるように調整します</td></tr>
+      <tr><th scope="row">リッチメニュー（小）<small>LINE公式アカウント</small></th><td><b>2500×843</b><small>3分割など</small></td><td>1MBまで。トーク画面を広く残したいときに</td></tr>
+      <tr><th scope="row">リッチメッセージ<small>LINE公式アカウント</small></th><td><b>1040×1040</b><small>正方形</small></td><td>画像ぜんぶがボタンになるメッセージ</td></tr>
+      <tr><th scope="row">アイコン<small>個人・公式アカウント</small></th><td><b>640×640</b><small>正方形</small></td><td>丸く表示されるので、顔やロゴは中央に</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">リッチメニューは<a href="https://developers.line.biz/ja/docs/messaging-api/using-rich-menus/">LINE Developers</a>、リッチメッセージは<a href="https://www.lycbiz.com/jp/manual/OfficialAccountManager/rich-messages/">LINEヤフーのマニュアル</a>をもとにしています。アイコンの640×640pxは、広く使われている目安です（2026年12月時点）。変わることがあるので、最新はリンク先で確かめてください。</p>
+</section>
+
+<section class="panel guide" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">よくある質問</h2>
+  <h3>リッチメニューの画像が登録できないのはなぜ？</h3>
+  <p>大きさか容量が合っていないことが多いです。2500×1686pxか2500×843pxで、1MB以下のJPGかPNGにしてください。</p>
+  <h3>アイコンの大きさが合わない・端が切れるときは？</h3>
+  <p>アイコンは丸く切り抜かれます。「全体を入れる」を選んで余白をつけると、四角い画像も丸の中に収まりやすくなります。</p>
+  <h3>縦と横の形が違う写真を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、余白をつけて全体を入れられます。余白の色も選べます。</p>
+  <h3>JPGとPNG、どちらがいい？</h3>
+  <p>写真はJPG、文字やイラストが中心ならPNGがきれいです。迷ったら、最初に選ばれているほうで大丈夫です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">このページはLINEヤフー株式会社とは関係のない個人が作っています。<br><a href="../">全部のサイズ一覧</a>　<a href="../privacy.html">プライバシーと免責</a></div></footer>
+</body>
+</html>

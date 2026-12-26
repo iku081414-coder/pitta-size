@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>noteの画像サイズ【2027年版】サムネ・ヘッダー・アイコンの一覧と無料の切り抜き｜ぴったサイズ</title>
+<meta name="description" content="noteの画像サイズの早見表。見出し画像（サムネイル）は1280×670px、ヘッダーは1920×1006px、アイコンは330×330px。画像を選ぶだけで、ぴったりのサイズに切り抜いて保存できます。無料・登録不要、画像は送信しません。">
+<meta name="theme-color" content="#0b6b60">
+<link rel="canonical" href="https://iku081414-coder.github.io/pitta-size/note/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="noteの画像サイズ【2027年版】サムネ・ヘッダー・アイコンの一覧と無料の切り抜き">
+<meta property="og:description" content="noteの画像サイズの早見表。見出し画像（サムネイル）は1280×670px、ヘッダーは1920×1006px、アイコンは330×330px。画像を選ぶだけで、ぴったりのサイズに切り抜いて保存できます。無料・登録不要、画像は送信しません。">
+<meta property="og:url" content="https://iku081414-coder.github.io/pitta-size/note/">
+<meta property="og:image" content="https://iku081414-coder.github.io/pitta-size/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../size.css">
+<script src="../fit.js" defer></script>
+<script src="../size.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>noteの画像サイズ <span class="sub">早見表と、ぴったりに切り抜く道具</span></h1>
+<p class="lead">見出し画像（サムネイル）は<strong>1280×670px</strong>。画像を選ぶと、このサイズに切り抜けます。</p>
+<ul class="sns" aria-label="ほかのサービスのサイズ">
+  <li><a href="../instagram/">インスタ</a></li>
+  <li><a href="../youtube/">YouTube</a></li>
+  <li><a href="../x/">X</a></li>
+  <li><a href="../line/">LINE</a></li>
+  <li><a href="./" aria-current="page">note</a></li>
+  <li><a href="../tiktok/">TikTok</a></li>
+  <li><a href="../henkou/">サイズ変更</a></li>
+</ul>
+
+<section class="panel" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">画像をぴったりのサイズにする</h2>
+  <fieldset class="pick">
+    <legend>どこに使う画像？</legend>
+    <label><input type="radio" name="kind" value="0" data-w="1280" data-h="670" data-name="見出し画像" data-mb="10" checked><span>見出し画像<small>1280×670</small></span></label>
+    <label><input type="radio" name="kind" value="1" data-w="1920" data-h="1006" data-name="ヘッダー" data-safe="0,33.9,100,32.21" data-mb="10" data-note="明るい帯（中央の324px）が、ヘッダーとして表示される目安です。文字や顔はこの中に入れてください。"><span>ヘッダー<small>1920×1006</small></span></label>
+    <label><input type="radio" name="kind" value="2" data-w="330" data-h="330" data-name="アイコン" data-circle data-mb="10" data-note="丸く表示されます。点線の丸からはみ出た角は見えません。"><span>アイコン<small>330×330</small></span></label>
+  </fieldset>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="work" id="work" hidden>
+    <fieldset class="pick two">
+      <legend>合わせ方</legend>
+      <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
+      <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
+    </fieldset>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="1280" height="670" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
+      <div class="safe" id="guide" hidden></div>
+    </div>
+    <p class="hint"><span id="size"></span>／<span id="from"></span>／ドラッグで位置を動かせます</p>
+    <p class="hint" id="guideNote" hidden></p>
+    <p class="hint" id="blur" hidden>元の画像が小さいので、少しぼやけるかもしれません。</p>
+    <div class="row">
+      <label>大きさ <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label id="colorBox" hidden>余白の色 <input type="color" id="color" value="#ffffff"></label>
+      <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    </div>
+    <div class="save">
+      <button class="btn primary" id="save" type="button">このサイズで保存</button>
+      <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <p id="result" role="status"></p>
+      <p>毎回サムネを作るのが面倒なら、<strong>カタサムネ</strong>も試してみてください。いつものサムネを見せて記事を貼ると、同じ雰囲気の見出し画像をAIが作ります（無料で3枚・登録不要）。</p>
+      <a class="btn" href="https://ai-secretary-933c.onrender.com/katasamune/">カタサムネを見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="hyoTitle">
+  <h2 id="hyoTitle">noteの画像サイズ早見表</h2>
+  <table>
+    <thead><tr><th scope="col">使う場所</th><th scope="col">サイズ（px）</th><th scope="col">ポイント</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">見出し画像<small>（サムネイル）</small></th><td><b>1280×670</b><small>約1.91:1</small></td><td>文字は端から少し離すと安心</td></tr>
+      <tr><th scope="row">ヘッダー<small>プロフィールの上・マガジン</small></th><td><b>1920×1006</b><small>基本は1280×670</small></td><td>表示されるのは中央だけ。大事なものは真ん中に</td></tr>
+      <tr><th scope="row">アイコン<small>プロフィール</small></th><td><b>330×330</b><small>正方形</small></td><td>丸く表示されるので、顔やロゴは中央に</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">容量はどれも1枚10MBまで。<a href="https://www.help-note.com/hc/ja/articles/360000231642-%E7%99%BB%E9%8C%B2%E7%94%BB%E5%83%8F%E3%81%AE%E6%8E%A8%E5%A5%A8%E3%82%B5%E3%82%A4%E3%82%BA%E4%B8%80%E8%A6%A7">noteヘルプ「登録画像の推奨サイズ一覧」</a>をもとにした、2026年12月時点の数字です。変わることがあるので、最新はリンク先で確かめてください。</p>
+</section>
+
+<section class="panel guide" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">よくある質問</h2>
+  <h3>サムネイルと見出し画像は違うもの？</h3>
+  <p>同じものです。記事の一番上に出る「見出し画像」が、一覧やSNSではサムネイルとして表示されます。</p>
+  <h3>記事の本文に入れる画像のサイズは？</h3>
+  <p>決まったサイズは見つかりませんでした。迷ったら、見出し画像と同じ横1280pxくらいにしておくと、くっきり見えます。</p>
+  <h3>マガジンの画像サイズは？</h3>
+  <p>クリエイターページのヘッダーと同じ、1920×1006px（基本は1280×670px）です。表示されるのは中央だけなので、文字は真ん中に入れてください。</p>
+  <h3>違うサイズの画像を使うとどうなる？</h3>
+  <p>noteの側で切り抜かれて表示されます。端の文字が切れることがあるので、先に1280×670に合わせておくと安心です。</p>
+  <h3>縦と横の形が違う写真を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、余白をつけて全体を入れられます。余白の色も選べます。</p>
+  <h3>JPGとPNG、どちらがいい？</h3>
+  <p>写真はJPG、文字やイラストが中心ならPNGがきれいです。迷ったら、最初に選ばれているほうで大丈夫です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">このページはnote株式会社とは関係のない個人が作っています。<br><a href="../">全部のサイズ一覧</a>　<a href="../privacy.html">プライバシーと免責</a></div></footer>
+</body>
+</html>

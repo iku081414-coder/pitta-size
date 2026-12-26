@@ -1,0 +1,53 @@
+/* SNSの画像サイズ（共通） */
+h1 .sub { display: block; font-size: .66em; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+td b { font-size: 18px; white-space: nowrap; }
+td small, th small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+.drop { display: grid; justify-items: center; gap: 2px; padding: 26px 16px; border: 2px dashed var(--accent); border-radius: var(--radius); background: var(--accent-soft); text-align: center; cursor: pointer; position: relative; }
+.drop.over { border-style: solid; }
+.drop b { font-size: 18px; color: var(--accent); }
+.drop input { position: absolute; inset: 0; opacity: 0; min-height: 0; cursor: pointer; }
+.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sns { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sns a { display: grid; place-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; font-weight: 600; font-size: 14px; text-decoration: none; }
+.sns a[aria-current] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pick { border: 0; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; }
+.pick.two { grid-template-columns: repeat(2, 1fr); }
+.pick legend { grid-column: 1 / -1; font-size: 13px; color: var(--muted); padding: 0; margin-bottom: 4px; }
+.pick label { position: relative; display: grid; }
+.pick input { position: absolute; inset: 0; opacity: 0; min-height: 0; margin: 0; cursor: pointer; }
+.pick span { display: grid; align-content: center; text-align: center; padding: 7px 4px; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; line-height: 1.4; }
+.pick span small { font-weight: 400; font-size: 12px; }
+.pick input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pick input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.work { margin-top: 16px; }
+.stage { position: relative; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.stage canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+.stage canvas:active { cursor: grabbing; }
+.safe { position: absolute; box-sizing: border-box; border: 2px dashed #fff; box-shadow: 0 0 0 999px rgba(0, 0, 0, .45); pointer-events: none; }
+.safe.circle { border-radius: 50%; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 12px 0; }
+.row label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.row input[type=range] { width: 190px; padding: 0; border: 0; background: none; accent-color: var(--accent); }
+.row input[type=color] { width: 52px; padding: 3px; }
+.row select { width: auto; }
+.save { display: grid; gap: 8px; }
+.save .btn { min-height: 52px; font-size: 18px; }
+.err { color: var(--mark); font-weight: 600; margin: 10px 0 0; }
+.done { margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--accent-soft); }
+.done p { margin: 0 0 8px; }
+@media (pointer: coarse) { .drop .pc { display: none; } }
+@media (max-width: 520px) {
+  tbody tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); padding: 10px 0; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody th, tbody td { border: 0; padding: 0; }
+  tbody td:nth-child(2) { text-align: right; }
+  tbody td:nth-child(3) { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+}
+.custom { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; margin: 0 0 14px; }
+.custom label { font-size: 13px; color: var(--muted); }
+.custom span { padding-bottom: 10px; }
+h2 a { color: inherit; }
+.all td b { font-size: 16px; }

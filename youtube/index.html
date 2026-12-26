@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>YouTubeのサムネサイズ【2027年版】サムネイル・バナー・アイコンの一覧と無料の切り抜き｜ぴったサイズ</title>
+<meta name="description" content="YouTubeのサムネイルのサイズは16:9。いまの推奨は3840×2160px、軽くしたいなら1280×720px。ショートは縦長9:16、バナーは2560×1440px。画像を選ぶだけで切り抜けます。無料・登録不要、画像は送信しません。">
+<meta name="theme-color" content="#0b6b60">
+<link rel="canonical" href="https://iku081414-coder.github.io/pitta-size/youtube/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTubeのサムネサイズ【2027年版】サムネイル・バナー・アイコンの一覧と無料の切り抜き">
+<meta property="og:description" content="YouTubeのサムネイルのサイズは16:9。いまの推奨は3840×2160px、軽くしたいなら1280×720px。ショートは縦長9:16、バナーは2560×1440px。画像を選ぶだけで切り抜けます。無料・登録不要、画像は送信しません。">
+<meta property="og:url" content="https://iku081414-coder.github.io/pitta-size/youtube/">
+<meta property="og:image" content="https://iku081414-coder.github.io/pitta-size/icons/icon-512.png">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../size.css">
+<script src="../fit.js" defer></script>
+<script src="../size.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>YouTubeの画像サイズ <span class="sub">早見表と、ぴったりに切り抜く道具</span></h1>
+<p class="lead">サムネイルは<strong>16:9</strong>。いまの公式の推奨は<strong>3840×2160px</strong>で、前からある1280×720pxも同じ形です。</p>
+<ul class="sns" aria-label="ほかのサービスのサイズ">
+  <li><a href="../instagram/">インスタ</a></li>
+  <li><a href="./" aria-current="page">YouTube</a></li>
+  <li><a href="../x/">X</a></li>
+  <li><a href="../line/">LINE</a></li>
+  <li><a href="../note/">note</a></li>
+  <li><a href="../tiktok/">TikTok</a></li>
+  <li><a href="../henkou/">サイズ変更</a></li>
+</ul>
+
+<section class="panel" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">画像をぴったりのサイズにする</h2>
+  <fieldset class="pick">
+    <legend>どこに使う画像？</legend>
+    <label><input type="radio" name="kind" value="0" data-w="1280" data-h="720" data-name="サムネイル" data-mb="50" checked><span>サムネイル<small>1280×720</small></span></label>
+    <label><input type="radio" name="kind" value="1" data-w="3840" data-h="2160" data-name="サムネイル（4K）" data-mb="50"><span>サムネイル 4K<small>3840×2160</small></span></label>
+    <label><input type="radio" name="kind" value="2" data-w="2160" data-h="3840" data-name="ショート" data-mb="50"><span>ショート<small>2160×3840</small></span></label>
+    <label><input type="radio" name="kind" value="3" data-w="2560" data-h="1440" data-name="バナー" data-safe="25.88,38.26,48.24,23.47" data-mb="6" data-note="点線の中（中央の1235×338px）が、どの端末でも表示される目安です。文字やロゴはこの中に入れてください。"><span>バナー<small>2560×1440</small></span></label>
+    <label><input type="radio" name="kind" value="4" data-w="800" data-h="800" data-name="アイコン" data-circle data-mb="15" data-note="丸く表示されます。点線の丸からはみ出た角は見えません。"><span>アイコン<small>800×800</small></span></label>
+  </fieldset>
+  <label class="drop" id="drop"><b id="pickText">画像を選ぶ</b><span class="hint pc">ここに画像を置いても、貼り付けてもOK</span><input type="file" id="file" accept="image/*"></label>
+  <p class="hint">画像はこの端末の中だけで処理します。どこにも送りません。</p>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="work" id="work" hidden>
+    <fieldset class="pick two">
+      <legend>合わせ方</legend>
+      <label><input type="radio" name="mode" value="cover" checked><span>切り抜く<small>枠いっぱいに</small></span></label>
+      <label><input type="radio" name="mode" value="contain"><span>全体を入れる<small>切らずに余白をつける</small></span></label>
+    </fieldset>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="1280" height="720" tabindex="0" role="img" aria-label="仕上がりの見本。ドラッグか矢印キーで位置を動かせます"></canvas>
+      <div class="safe" id="guide" hidden></div>
+    </div>
+    <p class="hint"><span id="size"></span>／<span id="from"></span>／ドラッグで位置を動かせます</p>
+    <p class="hint" id="guideNote" hidden></p>
+    <p class="hint" id="blur" hidden>元の画像が小さいので、少しぼやけるかもしれません。</p>
+    <div class="row">
+      <label>大きさ <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+      <label id="colorBox" hidden>余白の色 <input type="color" id="color" value="#ffffff"></label>
+      <label>形式 <select id="type"><option value="image/jpeg">JPG（軽い）</option><option value="image/png">PNG（きれい）</option></select></label>
+    </div>
+    <div class="save">
+      <button class="btn primary" id="save" type="button">このサイズで保存</button>
+      <button class="btn" id="share" type="button" hidden>共有する（写真アプリに保存など）</button>
+    </div>
+    <div class="done" id="done" hidden>
+      <p id="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="hyoTitle">
+  <h2 id="hyoTitle">YouTubeの画像サイズ早見表</h2>
+  <table>
+    <thead><tr><th scope="col">使う場所</th><th scope="col">サイズ（px）</th><th scope="col">ポイント</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">サムネイル<small>軽くて扱いやすい</small></th><td><b>1280×720</b><small>16:9</small></td><td>元の画像が小さいときはこちら。右下は動画の長さが重なります</td></tr>
+      <tr><th scope="row">サムネイル（4K）<small>いまの公式の推奨</small></th><td><b>3840×2160</b><small>16:9</small></td><td>元の画像が大きいときに。テレビでもきれい</td></tr>
+      <tr><th scope="row">ショート<small>縦長の動画</small></th><td><b>2160×3840</b><small>9:16</small></td><td>縦長。高さは640px以上</td></tr>
+      <tr><th scope="row">バナー<small>チャンネルの上の画像</small></th><td><b>2560×1440</b><small>16:9</small></td><td>文字は中央の1235×338pxに。容量は6MBまで</td></tr>
+      <tr><th scope="row">アイコン<small>チャンネルの写真</small></th><td><b>800×800</b><small>正方形</small></td><td>丸く表示されるので、顔やロゴは中央に</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">YouTubeヘルプの<a href="https://support.google.com/youtube/answer/72431?hl=ja">サムネイル</a>と<a href="https://support.google.com/youtube/answer/10456525?hl=ja">チャンネルの画像</a>のページをもとにしています。アイコンの800×800pxは、広く使われている目安です（2026年12月時点）。変わることがあるので、最新はリンク先で確かめてください。</p>
+</section>
+
+<section class="panel guide" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">よくある質問</h2>
+  <h3>ペイントソフト（クリスタ・アイビスなど）で描くときのサイズは？</h3>
+  <p>キャンバスを1280×720px、大きく描くなら1920×1080pxか3840×2160pxにします。どれも16:9なので、サムネイルにそのまま使えます。</p>
+  <h3>バナーがスマホやテレビで合わないのはなぜ？</h3>
+  <p>同じ画像が、端末ごとに違う範囲で切り抜かれるからです。テレビは全体、パソコンとスマホは中央の細長い部分だけが出ます。文字は点線の中に入れてください。</p>
+  <h3>1280×720はもう古い？</h3>
+  <p>まだ使えます。形（16:9）が同じで、最小の幅640pxも超えています。元の画像が大きいときだけ、3840×2160にすると大きな画面できれいに見えます。</p>
+  <h3>小さい画像を4Kにすると、きれいになる？</h3>
+  <p>なりません。引きのばすだけなので、ぼやけます。元の画像が小さいときは1280×720を選んでください。</p>
+  <h3>縦と横の形が違う写真を、切らずに使いたい</h3>
+  <p>「全体を入れる」を選ぶと、余白をつけて全体を入れられます。余白の色も選べます。</p>
+  <h3>JPGとPNG、どちらがいい？</h3>
+  <p>写真はJPG、文字やイラストが中心ならPNGがきれいです。迷ったら、最初に選ばれているほうで大丈夫です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">このページはGoogle（YouTube）とは関係のない個人が作っています。<br><a href="../">全部のサイズ一覧</a>　<a href="../privacy.html">プライバシーと免責</a></div></footer>
+</body>
+</html>
