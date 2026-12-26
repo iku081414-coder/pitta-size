@@ -33,6 +33,8 @@ h3 { font-size: 16px; margin: 20px 0 4px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 input, select { width: 100%; min-height: 46px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
 .guide p { margin: 0 0 10px; }
+.guide ol, .guide ul { margin: 0 0 10px; padding-left: 1.4em; }
+.guide li { margin-bottom: 6px; }
 .foot { border-top: 1px solid var(--line); margin-top: 24px; padding: 16px 0 32px; font-size: 13px; color: var(--muted); }
 .tools { display: grid; gap: 12px; padding: 0; margin: 0 0 24px; list-style: none; }
 .tools a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; color: var(--text); text-decoration: none; }

@@ -114,7 +114,7 @@ ${rows}
   <p class="hint">${p.source}${p.noCheck ? '' : '変わることがあるので、最新はリンク先で確かめてください。'}</p>
 </section>
 
-${p.id === 'note' ? KATASAMUNE : ''}<section class="panel guide" aria-labelledby="faqTitle">
+${p.howto ?? ''}${p.id === 'note' ? KATASAMUNE : ''}<section class="panel guide" aria-labelledby="faqTitle">
   <h2 id="faqTitle">よくある質問</h2>
 ${faq}
 </section>
