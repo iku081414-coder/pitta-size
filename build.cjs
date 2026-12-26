@@ -13,6 +13,16 @@ const GSC = '<meta name="google-site-verification" content="wagcX2W-kKSrQeZxypoL
 const r2 = (n) => Math.round(n * 100) / 100;
 const small = (t) => (t ? `<small>${t}</small>` : '');
 
+// カタサムネの紹介（noteのページとトップに出す）
+const KATASAMUNE = `<section class="panel" aria-labelledby="kataTitle">
+  <h2 id="kataTitle">noteのサムネを、毎回作るのが面倒なら</h2>
+  <p>いつものサムネを見せて記事を貼ると、同じ雰囲気の見出し画像をAIが作る「<strong>カタサムネ</strong>」もあります。無料で3枚、登録不要です。</p>
+  <p><a class="btn" href="https://ai-secretary-933c.onrender.com/katasamune/">カタサムネを見る</a></p>
+  <p class="hint">ぴったサイズと同じ人が作っています。カタサムネでは、画像と記事をAIに送って処理します。</p>
+</section>
+
+`;
+
 function page(p) {
   const url = `${BASE}${p.dir}/`;
   const tabs = PAGES.map((q) => `  <li><a href="${q === p ? './' : `../${q.dir}/`}"${q === p ? ' aria-current="page"' : ''}>${q.tab}</a></li>`).join('\n');
@@ -104,7 +114,7 @@ ${rows}
   <p class="hint">${p.source}${p.noCheck ? '' : '変わることがあるので、最新はリンク先で確かめてください。'}</p>
 </section>
 
-<section class="panel guide" aria-labelledby="faqTitle">
+${p.id === 'note' ? KATASAMUNE : ''}<section class="panel guide" aria-labelledby="faqTitle">
   <h2 id="faqTitle">よくある質問</h2>
 ${faq}
 </section>
@@ -161,7 +171,7 @@ ${links}
 
 ${tables}
 
-<p class="hint">2026年12月に確認した数字です。公式の決まりがないものは、広く使われている目安をのせています。くわしい出どころは各ページにあります。</p>
+${KATASAMUNE}<p class="hint">2026年12月に確認した数字です。公式の決まりがないものは、広く使われている目安をのせています。くわしい出どころは各ページにあります。</p>
 </main>
 <footer class="foot"><div class="wrap">このサイトは、各サービスの会社とは関係のない個人が作っています。<br><a href="privacy.html">プライバシーと免責</a></div></footer>
 </body>
