@@ -72,6 +72,7 @@
     items = ok;
     $('type').value = ok[0].file.type === 'image/png' ? 'image/png' : 'image/jpeg';
     show(ok[0], first);
+    dispatchEvent(new Event('kazoe-use')); // 使った人の数だけを数える（画像は送らない）
     const many = ok.length > 1;
     $('many').hidden = !many;
     $('list').replaceChildren(...(many ? ok.map((it, i) => {

@@ -39,7 +39,7 @@ function page(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src https://ai-secretary-933c.onrender.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc}">
 <meta name="theme-color" content="#0b6b60">
@@ -53,6 +53,7 @@ function page(p) {
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="stylesheet" href="../common.css">
 <link rel="stylesheet" href="../size.css">
+<script src="../count.js" data-app="pitta" defer></script>
 <script src="../fit.js" defer></script>
 <script src="../zip.js" defer></script>
 <script src="../size.js" defer></script>
@@ -148,7 +149,7 @@ ${p.sizes.map((s) => `      <tr><th scope="row">${s.name}</th><td><b>${px(s)}</b
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://ai-secretary-933c.onrender.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 ${GSC}<meta name="theme-color" content="#0b6b60">
@@ -162,6 +163,7 @@ ${GSC}<meta name="theme-color" content="#0b6b60">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="size.css">
+<script src="count.js" data-app="pitta" defer></script>
 </head>
 <body>
 <header class="head"><div class="wrap"><a class="logo" href="./"><img src="icons/icon.svg" alt="" width="28" height="28">ぴったサイズ</a><span class="head-note">無料・登録不要</span></div></header>
